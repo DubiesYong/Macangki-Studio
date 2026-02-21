@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+  <head>
+    <style>
+      .sidebar {
+        text-align: left;
+      }
+
+      .logo {
+        color: blue;
+      }
+
+      .banner {
+        width: 100%;
+        max-width: 1600px;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+      }
+
+      .navbar {
+        background-color: #1d5412;
+        overflow: hidden;
+      }
+
+      .navbar a {
+        float: left;
+        display: block;
+        color: white;
+        text-align: center;
+        padding: 14px 20px;
+        text-decoration: none;
+      }
+
+      .navbar a:hover {
+        background-color: #00bcd4;
+      }
+
+      .page {
+        display: none;
+      }
+
+      .active {
+        display: block;
+      }
+
+      .error {
+        color: red;
+      }
+
+      .comment {
+        width: 200px;
+        background: rgb(199, 199, 199);
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      #Forum {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="Macangki Studios.png" class="banner" />
+    <div class="sidebar">
+      <div class="navbar">
+        <a onclick="Home()">Home</a>
+        <a href="https://www.youtube.com/@dubiesyong2023">Youtube Channel</a>
+        <a onclick="Forum()">Forum</a>
+      </div>
+      <p>⌂ Home <a id="Home"></a></p>
+      <!-- ▶ Forum -->
+      <div id="home" class="page active">
+        <h1>Macangki Studio</h1>
+      </div>
+      <div id="Forum" class="page">
+        <h1 class="error">Only admin can comment</h1>
+        <div class="comment">
+          <h1><img src="DYCZ.png" width="50" /> DYCZ</h1>
+          <p>Hi guys i'm one of the member</p>
+        </div>
+        <div class="comment">
+          <h1><img src="DYCZ.png" width="50" /> DYCZ</h1>
+          <p>subscribe Dubies Yong</p>
+        </div>
+      </div>
+      <script>
+        function Forum() {
+          document.getElementById("Home").innerText = " ▶ Forum";
+
+          // sembunyikan semua page
+          let pages = document.querySelectorAll(".page");
+          pages.forEach(function (page) {
+            page.classList.remove("active");
+          });
+          // tunjuk page yang dipilih
+          document.getElementById("Forum").classList.add("active");
+        }
+
+        function Home() {
+          document.getElementById("Home").innerText = "  ";
+
+          // sembunyikan semua page
+          let pages = document.querySelectorAll(".page");
+          pages.forEach(function (page) {
+            page.classList.remove("active");
+          });
+          // tunjuk page yang dipilih
+          document.getElementById("home").classList.add("active");
+        }
+
+        function showPage(pageId) {
+          // sembunyikan semua page
+          let pages = document.querySelectorAll(".page");
+          pages.forEach(function (page) {
+            page.classList.remove("active");
+          });
+          // tunjuk page yang dipilih
+          document.getElementById(pageId).classList.add("active");
+        }
+      </script>
+    </div>
+  </body>
+</html>
